@@ -10,6 +10,7 @@ Desenvolvimento de Interface · ADS · Profa. Kadidja Valéria
 03-portfolio-ti/
 ├── Portfolio_TI_Bootstrap_Vue.html  → grade do Bootstrap + Vue (v-model, computed, v-for)
 ├── Portfolio_TI_HTML_CSS_JS.html    → CSS Grid + @media + addEventListener / hidden
+├── prints/                          → capturas das duas versões em cada teste
 └── README.md                        → testes, desafio e fechamento
 ```
 
@@ -67,5 +68,18 @@ Verificação: a página mostra **7 projetos**. Buscando `disponibilidade` com *
 **2. Se o usuário mudar de categoria, o que provoca a atualização em cada versão?**
 - **Bootstrap + Vue:** o `v-model="categoria"` altera o **estado** (`categoria` em `data`). Como a propriedade computada `projetosVisiveis` depende desse estado, o Vue a recalcula, e o `v-for` redesenha só os cartões filtrados. Não escrevemos código que mexe no DOM: o Vue faz isso.
 - **Nativo:** o **evento** `change` do `<select>` chama `atualizarProjetos()` (registrada com `addEventListener`). A função percorre os cartões que já estão no **DOM**, alterna `card.hidden` e muda a contagem com `textContent`. Nós mesmos alteramos o DOM.
+
+## 6. Prints
+
+| Teste | Bootstrap + Vue | HTML/CSS/JS |
+|---|---|---|
+| Página aberta a 1.024 px — 3 colunas, 7 projetos | <img src="prints/vue-01-inicial-1024.png" width="320"> | <img src="prints/nativo-01-inicial-1024.png" width="320"> |
+| 800 px — 2 colunas | <img src="prints/vue-02-inicial-800.png" width="320"> | <img src="prints/nativo-02-inicial-800.png" width="320"> |
+| 360 px — 1 coluna | <img src="prints/vue-03-inicial-360.png" width="320"> | <img src="prints/nativo-03-inicial-360.png" width="320"> |
+| Buscar Python — 4 projetos | <img src="prints/vue-04-busca-python.png" width="320"> | <img src="prints/nativo-04-busca-python.png" width="320"> |
+| evasao + Dados — Painel de evasão | <img src="prints/vue-05-evasao-dados.png" width="320"> | <img src="prints/nativo-05-evasao-dados.png" width="320"> |
+| evasao + Web — nenhum projeto | <img src="prints/vue-06-evasao-web.png" width="320"> | <img src="prints/nativo-06-evasao-web.png" width="320"> |
+| Python + Web — nenhum projeto | <img src="prints/vue-07-python-web.png" width="320"> | <img src="prints/nativo-07-python-web.png" width="320"> |
+| Desafio: disponibilidade + Automação — só o novo cartão | <img src="prints/vue-08-desafio-disponibilidade.png" width="320"> | <img src="prints/nativo-08-desafio-disponibilidade.png" width="320"> |
 
 > Observação: os arquivos HTML originais da professora não estavam disponíveis, então as duas páginas foram recriadas seguindo exatamente o roteiro (mesmos trechos de código, mesmas larguras e mesmos resultados esperados).
