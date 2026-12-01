@@ -29,6 +29,9 @@ img/         → fotos dos jogadores (veja img/LEIA-ME.md)
 Projeto em [`calculadora-media/`](calculadora-media/) (HTML, CSS e JavaScript).
 Acesse: https://diogodias2007.github.io/DesenvolvimentodeInterfaces_ADS/calculadora-media/
 
+## Unidade 7 — Portfólio de TI (Bootstrap + Vue × HTML/CSS/JS)
+Projeto em [`03-portfolio-ti/`](03-portfolio-ti/): duas implementações do mesmo portfólio, testes, desafio e respostas.
+
 ## Publicação
 O site é publicado pelo GitHub Pages a partir da branch `main`.
 

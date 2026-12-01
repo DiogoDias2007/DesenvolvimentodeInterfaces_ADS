@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio de TI · HTML5 + CSS + JavaScript</title>
+  <style>
+    :root { --cor: #1f4e79; --fundo: #f4f6fa; --texto: #1d2330; --suave: #5a6375; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--fundo); color: var(--texto); }
+    header { background: var(--cor); color: #fff; padding: 2rem 1rem; }
+    main, header > div { max-width: 1100px; margin: 0 auto; }
+    main { padding: 1.5rem 1rem; }
+    h1 { margin: 0 0 .25rem; }
+    header p { margin: 0; opacity: .9; }
+    .filtros { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: 1rem; }
+    .filtros label { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; }
+    input, select, button { font: inherit; padding: .5rem .75rem; border: 1px solid #b9c0cc; border-radius: .4rem; }
+    button { background: var(--cor); color: #fff; border-color: var(--cor); cursor: pointer; }
+    :focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+    #contagem { color: var(--suave); margin: 0 0 1rem; }
+
+    /* Grade: 1 coluna, 2 a partir de 768px, 3 a partir de 992px */
+    .grid { display: grid; gap: 1rem; }
+    @media (min-width: 768px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 992px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .card { background: #fff; border-radius: .6rem; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+    .card h3 { margin: 0 0 .5rem; }
+    .categoria { display: inline-block; font-size: .8rem; font-weight: 600; color: var(--cor); background: #e3ecf7; padding: .15rem .5rem; border-radius: 1rem; }
+    .tecnologias { color: var(--suave); font-size: .9rem; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Ana Souza</h1>
+      <p>Estudante de Análise e Desenvolvimento de Sistemas · perfil fictício</p>
+    </div>
+  </header>
+
+  <main>
+    <h2>Projetos</h2>
+
+    <div class="filtros">
+      <label for="busca">Buscar
+        <input id="busca" type="search" placeholder="Ex.: Python">
+      </label>
+      <label for="categoria">Categoria
+        <select id="categoria">
+          <option value="Todas">Todas</option>
+          <option value="Web">Web</option>
+          <option value="Dados">Dados</option>
+          <option value="Automação">Automação</option>
+        </select>
+      </label>
+      <button id="limpar" type="button">Limpar filtros</button>
+    </div>
+
+    <p id="contagem" aria-live="polite">6 projetos</p>
+
+    <div id="lista" class="grid">
+      <article class="card" data-categoria="Dados">
+        <span class="categoria">Dados</span>
+        <h3>Painel de evasão</h3>
+        <p>Painel que acompanha a evasão de estudantes por curso e semestre.</p>
+        <p class="tecnologias">Python · Pandas</p>
+      </article>
+      <article class="card" data-categoria="Dados">
+        <span class="categoria">Dados</span>
+        <h3>Previsão de demanda</h3>
+        <p>Modelo que estima a procura por vagas nas turmas do próximo período.</p>
+        <p class="tecnologias">Python · scikit-learn</p>
+      </article>
+      <article class="card" data-categoria="Web">
+        <span class="categoria">Web</span>
+        <h3>Portal de eventos</h3>
+        <p>Site responsivo com a agenda de palestras e oficinas do curso.</p>
+        <p class="tecnologias">HTML · CSS · JavaScript</p>
+      </article>
+      <article class="card" data-categoria="Web">
+        <span class="categoria">Web</span>
+        <h3>API de matrículas</h3>
+        <p>Serviço REST que cadastra e consulta matrículas de estudantes.</p>
+        <p class="tecnologias">Node.js · Express</p>
+      </article>
+      <article class="card" data-categoria="Automação">
+        <span class="categoria">Automação</span>
+        <h3>Robô de relatórios</h3>
+        <p>Script que gera e envia relatórios semanais em PDF.</p>
+        <p class="tecnologias">Python</p>
+      </article>
+      <article class="card" data-categoria="Automação">
+        <span class="categoria">Automação</span>
+        <h3>Organizador de arquivos</h3>
+        <p>Rotina que separa downloads em pastas por tipo e data.</p>
+        <p class="tecnologias">Python</p>
+      </article>
+      <!-- Desafio: cartão duplicado e atualizado -->
+      <article class="card" data-categoria="Automação">
+        <span class="categoria">Automação</span>
+        <h3>Monitor de disponibilidade</h3>
+        <p>Verifica a cada minuto se os sites do curso estão no ar e avisa quando algum cai.</p>
+        <p class="tecnologias">JavaScript</p>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    const busca = document.querySelector('#busca');
+    const categoria = document.querySelector('#categoria');
+    const contagem = document.querySelector('#contagem');
+    const cards = document.querySelectorAll('#lista .card');
+
+    // Remove acentos e maiúsculas: "Evasão" e "evasao" passam a ser iguais.
+    const normalizar = (texto) => texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+    function atualizarProjetos() {
+      const termo = normalizar(busca.value.trim());
+      let visiveis = 0;
+
+      cards.forEach((card) => {
+        // textContent do cartão reúne título, categoria, descrição e tecnologias.
+        const corresponde = normalizar(card.textContent).includes(termo);
+        const categoriaCorreta = categoria.value === 'Todas' || card.dataset.categoria === categoria.value;
+        card.hidden = !(corresponde && categoriaCorreta);
+        if (!card.hidden) visiveis++;
+      });
+
+      contagem.textContent = visiveis === 0 ? 'Nenhum projeto'
+        : visiveis === 1 ? '1 projeto' : `${visiveis} projetos`;
+    }
+
+    busca.addEventListener('input', atualizarProjetos);
+    categoria.addEventListener('change', atualizarProjetos);
+    document.querySelector('#limpar').addEventListener('click', () => {
+      busca.value = '';
+      categoria.value = 'Todas';
+      atualizarProjetos();
+    });
+
+    atualizarProjetos();
+  </script>
+</body>
+</html>

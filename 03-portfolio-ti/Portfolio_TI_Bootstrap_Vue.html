@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio de TI · Bootstrap + Vue</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    /* CSS próprio: identidade visual */
+    :root { --cor: #1f4e79; }
+    body { background: #f4f6fa; }
+    .topo { background: var(--cor); color: #fff; }
+    .btn-portfolio { background: var(--cor); color: #fff; }
+    .btn-portfolio:hover { background: #163a5a; color: #fff; }
+    .categoria { background: #e3ecf7; color: var(--cor); }
+    [v-cloak] { display: none; }
+  </style>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <header class="topo py-4 mb-4">
+      <div class="container">
+        <h1 class="mb-1">Ana Souza</h1>
+        <p class="mb-0">Estudante de Análise e Desenvolvimento de Sistemas · perfil fictício</p>
+      </div>
+    </header>
+
+    <main class="container pb-4">
+      <h2>Projetos</h2>
+
+      <div class="row g-3 align-items-end mb-3">
+        <div class="col-md-5">
+          <label for="busca" class="form-label fw-semibold">Buscar</label>
+          <input id="busca" type="search" class="form-control" placeholder="Ex.: Python" v-model="busca">
+        </div>
+        <div class="col-md-4">
+          <label for="categoria" class="form-label fw-semibold">Categoria</label>
+          <select id="categoria" class="form-select" v-model="categoria">
+            <option v-for="c in categorias" :key="c" :value="c">{{ c }}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <button type="button" class="btn btn-portfolio w-100" @click="limpar">Limpar filtros</button>
+        </div>
+      </div>
+
+      <p class="text-secondary" aria-live="polite">{{ textoContagem }}</p>
+
+      <!-- O contêiner organiza os cartões e g-3 cria espaços. -->
+      <div id="lista" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        <!-- Cada cartão fica dentro de uma coluna. -->
+        <div class="col" v-for="projeto in projetosVisiveis" :key="projeto.id">
+          <article class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+              <span class="badge rounded-pill categoria mb-2">{{ projeto.categoria }}</span>
+              <h3 class="h5">{{ projeto.titulo }}</h3>
+              <p>{{ projeto.descricao }}</p>
+              <p class="text-secondary small mb-0">{{ projeto.tecnologias.join(' · ') }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script>
+    // Remove acentos e maiúsculas: "Evasão" e "evasao" passam a ser iguais.
+    const normalizar = (texto) => texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+    Vue.createApp({
+      data() {
+        return {
+          busca: '',
+          categoria: 'Todas',
+          categorias: ['Todas', 'Web', 'Dados', 'Automação'],
+          projetos: [
+            { id: 1, titulo: 'Painel de evasão', categoria: 'Dados', descricao: 'Painel que acompanha a evasão de estudantes por curso e semestre.', tecnologias: ['Python', 'Pandas'] },
+            { id: 2, titulo: 'Previsão de demanda', categoria: 'Dados', descricao: 'Modelo que estima a procura por vagas nas turmas do próximo período.', tecnologias: ['Python', 'scikit-learn'] },
+            { id: 3, titulo: 'Portal de eventos', categoria: 'Web', descricao: 'Site responsivo com a agenda de palestras e oficinas do curso.', tecnologias: ['HTML', 'CSS', 'JavaScript'] },
+            { id: 4, titulo: 'API de matrículas', categoria: 'Web', descricao: 'Serviço REST que cadastra e consulta matrículas de estudantes.', tecnologias: ['Node.js', 'Express'] },
+            { id: 5, titulo: 'Robô de relatórios', categoria: 'Automação', descricao: 'Script que gera e envia relatórios semanais em PDF.', tecnologias: ['Python'] },
+            { id: 6, titulo: 'Organizador de arquivos', categoria: 'Automação', descricao: 'Rotina que separa downloads em pastas por tipo e data.', tecnologias: ['Python'] },
+            // Desafio: novo objeto com ID único
+            { id: 7, titulo: 'Monitor de disponibilidade', categoria: 'Automação', descricao: 'Verifica a cada minuto se os sites do curso estão no ar e avisa quando algum cai.', tecnologias: ['JavaScript'] }
+          ]
+        };
+      },
+      computed: {
+        // Recalculada sempre que busca ou categoria mudam.
+        projetosVisiveis() {
+          const termo = normalizar(this.busca.trim());
+          return this.projetos.filter((p) => {
+            const texto = normalizar([p.titulo, p.categoria, p.descricao, ...p.tecnologias].join(' '));
+            const categoriaCorreta = this.categoria === 'Todas' || p.categoria === this.categoria;
+            return texto.includes(termo) && categoriaCorreta;
+          });
+        },
+        textoContagem() {
+          const n = this.projetosVisiveis.length;
+          return n === 0 ? 'Nenhum projeto' : n === 1 ? '1 projeto' : `${n} projetos`;
+        }
+      },
+      methods: {
+        limpar() {
+          this.busca = '';
+          this.categoria = 'Todas';
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
