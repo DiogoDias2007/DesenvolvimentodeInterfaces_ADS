@@ -8,6 +8,8 @@ Feito com **HTML5 semântico, CSS3 e JavaScript puro** (sem bibliotecas).
 
 Código-fonte: https://github.com/DiogoDias2007/DesenvolvimentodeInterfaces_ADS/tree/main/Projeto%20Final
 
+Slides da apresentação (PDF): https://github.com/DiogoDias2007/DesenvolvimentodeInterfaces_ADS/blob/main/Projeto%20Final/docs/apresentacao.pdf
+
 ## Como abrir no computador
 Também dá para abrir o arquivo `index.html` direto no navegador (dois cliques).
 
@@ -22,6 +24,7 @@ Projeto Final/
 │   ├── wireframe-desktop.svg  → protótipo da tela no computador
 │   └── wireframe-mobile.svg   → protótipo da tela no celular
 └── docs/
+    ├── apresentacao.pdf       → slides do pitch
     ├── DOCUMENTACAO.md        → etapas e decisões do desenvolvimento
     └── ARGUICAO.md            → roteiro do pitch + respostas às perguntas
 ```
