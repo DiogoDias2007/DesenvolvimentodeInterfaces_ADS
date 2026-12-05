@@ -3,8 +3,13 @@
 Site de uma cafeteria fictícia com apresentação, cardápio filtrável, horários e formulário de reserva.
 Feito com **HTML5 semântico, CSS3 e JavaScript puro** (sem bibliotecas).
 
-## Como abrir
-Basta abrir o arquivo `index.html` no navegador (dois cliques).
+## 🔗 Acesse o site
+**https://diogodias2007.github.io/DesenvolvimentodeInterfaces_ADS/Projeto%20Final/**
+
+Código-fonte: https://github.com/DiogoDias2007/DesenvolvimentodeInterfaces_ADS/tree/main/Projeto%20Final
+
+## Como abrir no computador
+Também dá para abrir o arquivo `index.html` direto no navegador (dois cliques).
 
 ## Organização dos arquivos
 
