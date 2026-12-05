@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1560" font-family="Arial, sans-serif" font-size="15">
+  <title>Wireframe mobile - Café Aroma</title>
+  <rect width="400" height="1560" fill="#fff"/>
+  <g fill="none" stroke="#333" stroke-width="2">
+    <rect x="10" y="10" width="380" height="55"/>
+    <rect x="280" y="22" width="40" height="32"/><rect x="335" y="22" width="40" height="32"/>
+    <rect x="10" y="80" width="380" height="300"/>
+    <circle cx="200" cy="160" r="55"/>
+    <rect x="110" y="320" width="180" height="40"/>
+    <rect x="10" y="395" width="380" height="140"/>
+    <rect x="10" y="550" width="380" height="560"/>
+    <rect x="30" y="600" width="70" height="28"/><rect x="110" y="600" width="70" height="28"/>
+    <rect x="190" y="600" width="70" height="28"/><rect x="270" y="600" width="90" height="28"/>
+    <rect x="30" y="645" width="340" height="140"/><rect x="30" y="800" width="340" height="140"/><rect x="30" y="955" width="340" height="140"/>
+    <rect x="10" y="1125" width="380" height="200"/>
+    <rect x="30" y="1165" width="340" height="45"/><rect x="30" y="1215" width="340" height="45"/><rect x="30" y="1265" width="340" height="45"/>
+    <rect x="10" y="1340" width="380" height="160"/>
+    <rect x="10" y="1515" width="380" height="35"/>
+  </g>
+  <g fill="#333">
+    <text x="25" y="44">☕ LOGO</text>
+    <text x="292" y="44">☰</text><text x="344" y="44">🌙</text>
+    <text x="175" y="166">LOGO</text>
+    <text x="95" y="250" font-size="20">Boas-vindas</text>
+    <text x="95" y="280">Frase curta</text>
+    <text x="140" y="345">Ver cardápio</text>
+    <text x="25" y="425" font-weight="bold">SOBRE NÓS</text>
+    <text x="25" y="455">Texto em uma coluna</text>
+    <text x="25" y="580" font-weight="bold">CARDÁPIO (1 coluna)</text>
+    <text x="40" y="720">Card do item + preço</text><text x="40" y="875">Card do item + preço</text><text x="40" y="1030">Card do item + preço</text>
+    <text x="25" y="1150" font-weight="bold">HORÁRIOS (empilhados)</text>
+    <text x="25" y="1370" font-weight="bold">RESERVA</text>
+    <text x="25" y="1400">Formulário empilhado</text>
+    <text x="25" y="1538">Rodapé</text>
+    <text x="10" y="1557" font-size="11">☰ abre/fecha o menu (JavaScript)</text>
+  </g>
+</svg>

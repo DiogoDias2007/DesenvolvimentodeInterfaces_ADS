@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: faz a página se adaptar à largura do celular (base da responsividade) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Café Aroma: cardápio, horários e reservas da nossa cafeteria.">
+  <title>Café Aroma | Cardápio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Link de pular: quem navega pelo teclado vai direto ao conteúdo (acessibilidade) -->
+  <a href="#conteudo" class="pular-link">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <a href="#inicio" class="logo">☕ Café Aroma</a>
+
+    <!-- Botão do menu mobile: aria-expanded informa ao leitor de tela se o menu está aberto -->
+    <button id="btn-menu" class="btn-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+
+    <nav aria-label="Menu principal">
+      <ul id="menu" class="menu">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#horarios">Horários</a></li>
+        <li><a href="#reserva">Reserva</a></li>
+      </ul>
+    </nav>
+
+    <button id="btn-tema" class="btn-tema" aria-label="Ativar tema escuro">🌙</button>
+  </header>
+
+  <main id="conteudo">
+    <!-- Seção inicial (hero) -->
+    <section id="inicio" class="hero">
+      <div class="logo-circulo" aria-hidden="true">☕</div>
+      <div>
+        <h1>Café fresquinho no <span class="destaque">Café Aroma</span></h1>
+        <p>Cafés especiais, bolos caseiros e salgados feitos na hora. Um cantinho aconchegante para começar bem o dia.</p>
+        <a href="#cardapio" class="botao">Ver cardápio</a>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre nós</h2>
+      <p>O Café Aroma nasceu em 2020 com uma ideia simples: servir café de qualidade num ambiente tranquilo. Trabalhamos com grãos de pequenos produtores e tudo o que vendemos é preparado na nossa cozinha.</p>
+    </section>
+
+    <section id="cardapio">
+      <h2>Cardápio</h2>
+
+      <!-- Botões de filtro: o JavaScript lê o data-filtro de cada um -->
+      <div class="filtros" role="group" aria-label="Filtrar cardápio">
+        <button class="filtro ativo" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button class="filtro" data-filtro="cafes" aria-pressed="false">Cafés</button>
+        <button class="filtro" data-filtro="doces" aria-pressed="false">Doces</button>
+        <button class="filtro" data-filtro="salgados" aria-pressed="false">Salgados</button>
+      </div>
+
+      <div class="grade-cardapio">
+        <!-- data-categoria liga o card ao filtro -->
+        <article class="card" data-categoria="cafes">
+          <h3>Espresso</h3>
+          <p>Café curto e encorpado, feito com grãos especiais.</p>
+          <span class="preco">R$ 6,00</span>
+        </article>
+        <article class="card" data-categoria="cafes">
+          <h3>Cappuccino</h3>
+          <p>Espresso, leite vaporizado, espuma e canela.</p>
+          <span class="preco">R$ 11,00</span>
+        </article>
+        <article class="card" data-categoria="doces">
+          <h3>Bolo de Cenoura</h3>
+          <p>Fatia de bolo caseiro com cobertura de chocolate.</p>
+          <span class="preco">R$ 9,00</span>
+        </article>
+        <article class="card" data-categoria="doces">
+          <h3>Brownie</h3>
+          <p>Brownie de chocolate meio amargo com nozes.</p>
+          <span class="preco">R$ 10,00</span>
+        </article>
+        <article class="card" data-categoria="salgados">
+          <h3>Pão de Queijo</h3>
+          <p>Porção com 6 unidades, saindo do forno.</p>
+          <span class="preco">R$ 8,00</span>
+        </article>
+        <article class="card" data-categoria="salgados">
+          <h3>Misto Quente</h3>
+          <p>Pão de forma, queijo e presunto na chapa.</p>
+          <span class="preco">R$ 12,00</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="horarios">
+      <h2>Horários</h2>
+      <ul class="lista-horarios">
+        <li class="horario"><strong>Segunda a sexta</strong> 7h às 19h</li>
+        <li class="horario"><strong>Sábado</strong> 8h às 18h</li>
+        <li class="horario"><strong>Domingo</strong> 8h às 13h</li>
+      </ul>
+    </section>
+
+    <section id="reserva">
+      <h2>Faça sua reserva</h2>
+      <div class="reserva-grade">
+        <!-- novalidate: a validação é feita pelo nosso JavaScript -->
+        <form id="form-reserva" novalidate>
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" autocomplete="name">
+
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email">
+
+          <label for="pessoas">Número de pessoas</label>
+          <input type="number" id="pessoas" name="pessoas" min="1" max="10">
+
+          <button type="submit" class="botao">Reservar</button>
+          <!-- aria-live: o leitor de tela anuncia a mensagem quando o JS muda o texto -->
+          <p id="mensagem-form" class="mensagem-form" aria-live="polite"></p>
+        </form>
+
+        <address class="endereco">
+          <p><strong>Endereço</strong><br>Rua das Flores, 123 – Centro</p>
+          <p><strong>Telefone</strong><br><a href="tel:+5511999999999">(11) 99999-9999</a></p>
+          <p><strong>Instagram</strong><br><a href="https://www.instagram.com/" target="_blank" rel="noopener">@cafearoma</a></p>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© <span id="ano"></span> Café Aroma. Feito com HTML, CSS e JavaScript.</p>
+  </footer>
+
+  <!-- defer: o script roda só depois que o HTML foi carregado -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+/* ===== Variáveis de cor (custom properties) ===== */
+:root {
+  --cor-fundo: #faf6f1;        /* creme */
+  --cor-superficie: #ffffff;
+  --cor-texto: #2b1d14;        /* marrom bem escuro */
+  --cor-texto-suave: #6b5546;
+  --cor-primaria: #8b4513;     /* marrom café */
+  --cor-borda: #e6d9cc;
+  --cor-erro: #b42318;
+  --cor-sucesso: #087443;
+}
+
+/* Tema escuro: o JavaScript coloca a classe "escuro" no <body> */
+body.escuro {
+  --cor-fundo: #1a1410;
+  --cor-superficie: #261d17;
+  --cor-texto: #f5ede6;
+  --cor-texto-suave: #c9b8aa;
+  --cor-primaria: #e0a96d;     /* caramelo */
+  --cor-borda: #3d3028;
+  --cor-erro: #fda29b;
+  --cor-sucesso: #75e0a7;
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* rolagem suave ao clicar nos links do menu */
+}
+
+body {
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.6;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  transition: background 0.3s, color 0.3s;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  font-family: Georgia, serif; /* fonte com serifa: visual aconchegante de cafeteria */
+}
+h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+
+a { color: var(--cor-primaria); }
+
+/* Foco visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 3px;
+}
+
+.pular-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.pular-link:focus { top: 1rem; }
+
+/* ===== Cabeçalho ===== */
+.cabecalho {
+  position: sticky; /* fica fixo no topo ao rolar */
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 5%;
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  z-index: 5;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 1.3rem;
+  text-decoration: none;
+  color: var(--cor-texto);
+  margin-right: auto; /* empurra o resto para a direita */
+}
+
+.menu {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--cor-texto);
+}
+.menu a:hover { color: var(--cor-primaria); }
+
+.btn-tema, .btn-menu {
+  background: none;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-size: 1.2rem;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  color: var(--cor-texto);
+}
+
+.btn-menu { display: none; } /* só aparece no celular */
+
+/* ===== Seções ===== */
+main section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 4rem 5%;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  min-height: 70vh;
+}
+
+.hero h1 { font-size: 2.6rem; margin-bottom: 1rem; }
+.hero p { color: var(--cor-texto-suave); margin-bottom: 1.5rem; }
+.destaque { color: var(--cor-primaria); }
+
+.logo-circulo {
+  flex-shrink: 0;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 4.5rem;
+  background: linear-gradient(135deg, #8b4513, #e0a96d);
+}
+
+.botao {
+  display: inline-block;
+  background: var(--cor-primaria);
+  color: var(--cor-superficie);
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.botao:hover { transform: translateY(-2px); }
+
+/* ===== Cardápio ===== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap; /* os botões quebram linha se não couberem */
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.filtro {
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: 20px;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+}
+
+.filtro.ativo {
+  background: var(--cor-primaria);
+  color: var(--cor-superficie);
+  border-color: var(--cor-primaria);
+}
+
+/* CSS Grid: 3 colunas iguais */
+.grade-cardapio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.card {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+.card h3 { margin-bottom: 0.5rem; }
+.card p { color: var(--cor-texto-suave); margin-bottom: 1rem; }
+
+.preco {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: var(--cor-primaria);
+}
+
+/* Classe usada pelo JavaScript para esconder elementos */
+.escondido { display: none; }
+
+/* ===== Horários ===== */
+.lista-horarios {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.horario {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 1.2rem;
+  text-align: center;
+}
+.horario strong { display: block; } /* dia em cima, hora embaixo */
+
+/* ===== Reserva ===== */
+.reserva-grade {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+input {
+  font: inherit;
+  padding: 0.6rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  margin-bottom: 0.6rem;
+}
+
+/* Borda vermelha nos campos com erro (classe colocada pelo JS) */
+.campo-erro { border-color: var(--cor-erro); }
+
+form .botao { align-self: flex-start; }
+
+.mensagem-form { font-weight: bold; }
+.mensagem-form.erro { color: var(--cor-erro); }
+.mensagem-form.sucesso { color: var(--cor-sucesso); }
+
+.endereco { font-style: normal; } /* <address> vem em itálico por padrão */
+.endereco p { margin-bottom: 1rem; }
+
+/* ===== Rodapé ===== */
+.rodape {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+}
+
+/* ===== Responsividade (media queries) ===== */
+
+/* Tablets e celulares */
+@media (max-width: 768px) {
+  .btn-menu { display: block; }
+
+  /* O menu vira uma lista vertical escondida, aberta pelo botão ☰ */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--cor-superficie);
+    border-bottom: 1px solid var(--cor-borda);
+  }
+  .menu.aberto { display: flex; } /* classe colocada pelo JavaScript */
+  .menu a { display: block; padding: 1rem 5%; }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero h1 { font-size: 2rem; }
+
+  .grade-cardapio { grid-template-columns: repeat(2, 1fr); }
+  .lista-horarios,
+  .reserva-grade { grid-template-columns: 1fr; }
+}
+
+/* Celulares pequenos */
+@media (max-width: 480px) {
+  .grade-cardapio { grid-template-columns: 1fr; }
+}

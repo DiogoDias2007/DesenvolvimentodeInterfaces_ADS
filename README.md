@@ -32,6 +32,10 @@ Acesse: https://diogodias2007.github.io/DesenvolvimentodeInterfaces_ADS/calculad
 ## Unidade 7 — Portfólio de TI (Bootstrap + Vue × HTML/CSS/JS)
 Projeto em [`03-portfolio-ti/`](03-portfolio-ti/): duas implementações do mesmo portfólio, testes, desafio e respostas.
 
+## Projeto Final — Café Aroma (cardápio de cafeteria)
+Projeto em [`Projeto Final/`](Projeto%20Final/): site em HTML, CSS e JavaScript com protótipo, documentação e roteiro do pitch.
+Acesse: https://diogodias2007.github.io/DesenvolvimentodeInterfaces_ADS/Projeto%20Final/
+
 ## Publicação
 O site é publicado pelo GitHub Pages a partir da branch `main`.
 
