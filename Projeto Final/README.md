@@ -10,6 +10,8 @@ Código-fonte: https://github.com/DiogoDias2007/DesenvolvimentodeInterfaces_ADS/
 
 Slides da apresentação (PDF): https://github.com/DiogoDias2007/DesenvolvimentodeInterfaces_ADS/blob/main/Projeto%20Final/docs/apresentacao.pdf
 
+Vídeo no YouTube: https://youtu.be/4L2ayz45hX4
+
 ## Como abrir no computador
 Também dá para abrir o arquivo `index.html` direto no navegador (dois cliques).
 
